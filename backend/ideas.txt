@@ -1,0 +1,33 @@
+LinkedIn Post Ideas (2026-12-28)
+=============================================
+
+1. From 0 to 100: My 100‑Day Sprint to Deploy 100 AI Agents
+   Hook: What happens when you try to launch a new AI agent every day?
+   Core Message: Walk through the architecture, CI/CD pipeline, and operational safeguards I built to ship one functional AI agent per day, highlighting the trade‑offs between speed and reliability.
+   CTA: What scaling challenges have you faced when building multiple agents? Share your experience.
+   Hashtags: #AI #Productivity #TechLeadership #AIagents #Scalability
+
+2. The Hidden Cost of Over‑Automation
+   Hook: More agents ≠ more output—here’s the paradox I discovered.
+   Core Message: Explain how adding agents can introduce maintenance overhead, context switching, and hidden latency, and outline a framework to evaluate when an extra agent truly adds value.
+   CTA: Have you hit a productivity wall with AI? Let’s discuss strategies to balance automation and human oversight.
+   Hashtags: #Automation #AI #Ops #Leadership #Efficiency
+
+3. Micro‑Specialization: Why Each AI Agent Should Own One Task
+   Hook: One task, one agent—my secret to avoid feature creep.
+   Core Message: Detail the benefits of narrow‑scope agents, how to define clear service contracts, and the orchestration patterns that keep the ecosystem cohesive.
+   CTA: What task granularity works best in your organization? Comment below.
+   Hashtags: #Microservices #AIagents #ProductDesign #TechStrategy #Innovation
+
+4. Orchestrating 100 Agents: The Playbook for Seamless Coordination
+   Hook: Imagine a conductor for 100 soloists—this is how I synced them.
+   Core Message: Share the event‑driven architecture, message‑bus selection, monitoring dashboards, and fallback mechanisms that keep a large fleet of agents in harmony.
+   CTA: What orchestration tools have you found reliable? Let’s compare notes.
+   Hashtags: #Orchestration #EventDriven #AI #SystemsEngineering #Leadership
+
+5. Metrics That Matter: Measuring Productivity Gains from AI Agents
+   Hook: Numbers don’t lie—here’s the KPI framework I used.
+   Core Message: Introduce a KPI suite (time‑to‑completion, error reduction, cost per task, user satisfaction) and show how to benchmark against baseline processes to prove ROI.
+   CTA: Which KPI do you prioritize when evaluating AI impact? Join the conversation.
+   Hashtags: #KPIs #AIProductivity #DataDriven #TechLeadership #ROI
+
