@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Ideation Agent</title>
+<style>
+  :root { --accent:#D97757; --accent-dark:#B85C3E; --bg:#FAF9F5; --card:#FFFFFF; --text:#1F1E1D; --muted:#6B6862; --line:#E8E4DA; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, sans-serif; }
+  header { background:var(--accent); color:#fff; padding:28px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header h1 { margin:0; font-size:26px; font-family:Georgia, serif; }
+  header p { margin:4px 0 0; }
+  main { padding:24px 16px 48px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; overflow-wrap:anywhere; }
+  label { display:block; font-weight:600; margin-bottom:8px; }
+  textarea { width:100%; min-height:150px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+  textarea:focus { outline:2px solid var(--accent); border-color:transparent; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  button, .link { border:1px solid var(--accent); border-radius:10px; padding:9px 18px; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+  button.primary { background:var(--accent); color:#fff; }
+  button.primary:hover { background:var(--accent-dark); }
+  button.ghost, .link { background:transparent; color:var(--accent-dark); }
+  button:disabled { opacity:.6; cursor:wait; }
+  #status { color:var(--muted); margin:0 0 16px; min-height:1.6em; }
+  #status.error { color:#B3261E; }
+  h2 { margin:0 0 8px; font-size:19px; font-family:Georgia, serif; }
+  .hook { border-left:4px solid var(--accent); padding-left:12px; font-style:italic; }
+  .label { color:var(--muted); font-size:13px; font-weight:700; }
+  .tags { color:var(--accent-dark); font-size:14px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>LinkedIn Post Ideation Agent</h1>
+  <p>Topic din, 5 ta post idea nin.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <label for="prompt">Apnar topic o details</label>
+    <textarea id="prompt" placeholder="Topic: ...&#10;Audience: ...&#10;Intent: ..."></textarea>
+    <div class="row">
+      <button id="generate" class="primary">Generate Ideas</button>
+      <a class="link" href="/download/ideas.txt">ideas.txt</a>
+      <a class="link" href="/download/ideas.json">ideas.json</a>
+    </div>
+  </section>
+  <p id="status" role="status"></p>
+  <div id="ideas"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+function setStatus(msg, isError) {
+  $("status").textContent = msg;
+  $("status").className = isError ? "error" : "";
+}
+
+function field(label, value) {
+  const p = el("p");
+  p.append(el("span", label + ": ", "label"), value);
+  return p;
+}
+
+function render(ideas) {
+  $("ideas").replaceChildren(...ideas.map((idea, n) => {
+    const card = el("article", "", "card");
+    const tags = (idea.hashtags || []).join(" ");
+    const copy = el("button", "Copy", "ghost");
+    copy.onclick = async () => {
+      const post = [idea.hook, idea.core_message, idea.cta, tags].join("\n\n");
+      try {
+        await navigator.clipboard.writeText(post);
+        copy.textContent = "Copied!";
+      } catch {
+        copy.textContent = "Copy failed";
+      }
+      setTimeout(() => copy.textContent = "Copy", 1500);
+    };
+    card.append(
+      el("h2", `${n + 1}. ${idea.title}`),
+      el("p", idea.hook, "hook"),
+      field("Core message", idea.core_message),
+      field("CTA", idea.cta),
+      el("p", tags, "tags"),
+      copy
+    );
+    return card;
+  }));
+}
+
+async function api(url, options) {
+  const res = await fetch(url, options);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+$("generate").onclick = async () => {
+  const prompt = $("prompt").value.trim();
+  if (!prompt) return setStatus("Topic likhun.", true);
+  $("generate").disabled = true;
+  setStatus("Generate hocche...");
+  try {
+    const data = await api("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+    render(data.ideas);
+    setStatus(`${data.ideas.length} ta idea ready.`);
+  } catch (e) {
+    setStatus(e.message, true);
+  } finally {
+    $("generate").disabled = false;
+  }
+};
+
+(async () => {
+  try {
+    const [input, saved] = await Promise.all([api("/api/input"), api("/api/ideas")]);
+    $("prompt").value = input.text;
+    render(saved.ideas || []);
+  } catch {
+    setStatus("Backend-er sathe connect hocche na. python app.py chalu ache kina dekhun.", true);
+  }
+})();
+</script>
+</body>
+</html>
