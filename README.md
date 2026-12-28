@@ -168,7 +168,6 @@ Leave **Root Directory** empty, because the backend needs the `frontend/` folder
   <a href="mailto:mahiamomo12@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Say_Hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white">
       
 ⭐ **If you like this project, please give it a star!** ⭐
-
   </a>
 </p>
  
